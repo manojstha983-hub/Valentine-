@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise ❤️</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+  }
+
+  .rotate-msg {
+    color: white;
+    text-align: center;
+    padding: 20px;
+    display: none;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+  }
+
+  .container {
+    display: none;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  .locker, .valentine {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    max-width: 700px;
+    width: 90%;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.5);
+    z-index: 5;
+  }
+
+  input[type="password"] {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    width: 70%;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  button {
+    padding: 12px 24px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 15px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hearts span {
+    position: fixed;
+    bottom: -10px;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    z-index: 10;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+
+  .buttons {
+    margin-top:15px; 
+    position: relative; 
+    height: 60px;
+    z-index: 5;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="rotate-msg" id="rotateMsg">
+  <h2>Rotate your device for the best view 📱➡️</h2>
+</div>
+
+<div class="container" id="container">
+
+  <div class="locker" id="locker">
+    <h1>Hey Kritina ❤️</h1>
+    <p>Enter our special date to unlock 💕</p>
+    <input type="password" id="pwd" placeholder="MM/DD">
+    <br>
+    <button id="unlock">Unlock</button>
+    <p id="wrong" style="color:#ffdddd; display:none; margin-top:10px;">Wrong! Try again 😜</p>
+  </div>
+
+  <div class="valentine" id="valentine">
+    <h1>Happy Valentine’s Day, Kritina! 🥰❤️
+Yo valentine matra haina sabai lifelong ko lagi
+I want you to be my valentine 
+To call you mine is the biggest moment of my life
+Once again happy valentine Kia's mama♥️🌷</h1>
+    <p>You just made me the happiest person 💕</p>
+
+    <div class="slideshow">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1ejoZT3SnQwb49jGRtczPBLNCK15XT3E6" alt="Photo 1">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1-4I30QCVxwRjPMF_bnb0NNC3F7Mccvhg" alt="Photo 2">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1Uh9fHJmXsBE4Alqs5jbsb6RsA__JOMU0" alt="Photo 3">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1fdYyKKvu3rp4_QZKdaakVAGVXMIIrzoy" alt="Photo 4">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1wxMt5pBZ--NES8wtbUJew8iYyBG7pJ_a" alt="Photo 5">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=12y9xDnL3OlVkyGBC-97BUz1u-IJNf3RU" alt="Photo 6">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=142s1kbeazfWn-yaHR3Q7zN_eEWX2Kpq6" alt="Photo 7">
+      <img class="slide" src="https://drive.google.com/uc?export=download&id=1PsqiB-yCJRu9l5_dOXD0Ww32zN3GKWnU" alt="Photo 8">
+    </div>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no" style="position:absolute; left:120px;">No 😝</button>
+    </div>
+
+    <!-- Background music -->
+    <audio id="bgMusic" loop>
+      <source src="https://drive.google.com/uc?export=download&id=1-4I30QCVxwRjPMF_bnb0NNC3F7Mccvhg" type="audio/mpeg">
+    </audio>
+
+  </div>
+
+</div>
+
+<script>
+  const rotateMsg = document.getElementById("rotateMsg");
+  const container = document.getElementById("container");
+  const locker = document.getElementById("locker");
+  const valentine = document.getElementById("valentine");
+  const unlockBtn = document.getElementById("unlock");
+  const pwdInput = document.getElementById("pwd");
+  const wrongMsg = document.getElementById("wrong");
+  const bgMusic = document.getElementById("bgMusic");
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+
+  // Orientation detection
+  function checkOrientation() {
+    if(window.innerWidth > window.innerHeight){
+      rotateMsg.style.display = "none";
+      container.style.display = "block";
+      locker.style.display = "block";
+    } else {
+      rotateMsg.style.display = "flex";
+      container.style.display = "none";
+      valentine.style.display = "none";
+    }
+  }
+
+  window.addEventListener("resize", checkOrientation);
+  window.addEventListener("load", checkOrientation);
+
+  // Unlock logic
+  unlockBtn.addEventListener("click", () => {
+    if(pwdInput.value === "02/17") {
+      locker.style.display = "none";
+      valentine.style.display = "block";
+      startSlideshow();
+      bgMusic.play().catch(() => console.log("Tap to play music"));
+    } else {
+      wrongMsg.style.display = "block";
+      pwdInput.value = "";
+    }
+  });
+
+  // Slideshow
+  let slideIndex = 0;
+  function startSlideshow() {
+    const slides = document.getElementsByClassName("slide");
+    function showSlide() {
+      for(let i=0;i<slides.length;i++) slides[i].style.display = "none";
+      slideIndex++;
+      if(slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlide, 3000);
+    }
+    showSlide();
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("span");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+
+  // Yes/No buttons
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 250;
+    const y = Math.random() * 100;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    alert("YAYYYYY! 🥰❤️ I love you Kritina 💕");
+  });
+</script>
+
+</body>
+</html>
